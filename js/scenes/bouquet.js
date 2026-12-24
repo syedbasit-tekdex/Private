@@ -1,6 +1,6 @@
 // The bouquet. Every surface is covered in rows of phrases read from letters.png.
-import * as T from "./three.js";
-import { V, mix, clamp, ease, random, surface, geometry, mesh, additive, rosePetal } from "./engine.js";
+import * as T from "../vendor/three.js";
+import { V, mix, clamp, ease, random, surface, geometry, mesh, additive, rosePetal } from "../engine.js";
 
 const CELL = [0.42, 0.0525], SPECIAL = 11; // size of one phrase on a petal; which petal hides her name
 

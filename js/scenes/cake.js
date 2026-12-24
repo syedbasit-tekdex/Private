@@ -1,5 +1,5 @@
-import * as T from "./three.js";
-import { V, mix, random, surface, geometry, instanced, mesh, additive, quad, rosePetal } from "./engine.js";
+import * as T from "../vendor/three.js";
+import { V, mix, random, surface, geometry, instanced, mesh, additive, quad, rosePetal } from "../engine.js";
 
 export function makeCake(time, count) {
   const scene = new T.Scene(), R = random(12), lit = { value: 1 };

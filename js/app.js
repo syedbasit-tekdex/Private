@@ -1,13 +1,13 @@
 // The story: gift, cake, bouquet, garden, portrait, letter, fireworks.
-import * as T from "./three.js";
-import config from "./config.js";
+import * as T from "./vendor/three.js";
+import config from "../config.js";
 import languages from "./languages.js";
 import petals, { flowers } from "./petals.js";
 import { Engine, V, mix, clamp, ease, driftingPetals } from "./engine.js";
-import { makeGift } from "./gift.js";
-import { makeCake } from "./cake.js";
-import { makeBouquet } from "./bouquet.js";
-import { makeGarden } from "./garden.js";
+import { makeGift } from "./scenes/gift.js";
+import { makeCake } from "./scenes/cake.js";
+import { makeBouquet } from "./scenes/bouquet.js";
+import { makeGarden } from "./scenes/garden.js";
 
 const $ = (id) => document.getElementById(id), wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
 const time = { value: 0 }, engine = new Engine($("stage")), cam = engine.cam;
@@ -16,7 +16,7 @@ const fov = () => 2 * Math.tan((cam.fov * Math.PI) / 360);
 const fit = (w, h) => Math.max(w / (fov() * cam.aspect), h / fov()); // distance that fits w x h on screen
 
 // ---------- music ----------
-const sound = { song: new Audio("song.mp3"), birthday: new Audio("birthday.mp3"), muted: false, now: null,
+const sound = { song: new Audio("assets/audio/song.mp3"), birthday: new Audio("assets/audio/birthday.mp3"), muted: false, now: null,
   unlock() { for (const a of [this.song, this.birthday]) { a.muted = true; a.play().then(() => { if (this.now !== a) a.pause(); a.muted = this.muted; }).catch(() => { a.muted = this.muted; }); } $("sound").hidden = false; },
   play(name) { const a = this[name]; if (this.now === a && !a.paused) return; this.now?.pause(); this.now = a; if (name === "birthday") a.currentTime = 0; a.muted = this.muted; a.play().catch(() => {}); },
   stop() { this.now?.pause(); this.now = null; } };
@@ -38,7 +38,7 @@ let cake, bouquet, garden, drift, scene = new T.Scene(), current = null, run = 0
 drift = driftingPetals(time); const gift = makeGift(time);
 const loader = new T.TextureLoader(), load = (u) => loader.loadAsync(u);
 const ready = (async () => {
-  const [letters, ...photos] = await Promise.all([load("letters.png"), ...config.memories.map((m) => load(m.photo))]);
+  const [letters, ...photos] = await Promise.all([load("assets/images/letters.png"), ...config.memories.map((m) => load("assets/photos/" + m.photo))]);
   letters.minFilter = T.LinearMipmapLinearFilter; letters.anisotropy = 4; for (const p of photos) p.anisotropy = 4;
   await wait(0.05); cake = makeCake(time, Math.min(12, config.candles));
   await wait(0.03); bouquet = makeBouquet(time, letters, config.name, languages.length);

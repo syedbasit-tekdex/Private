@@ -1,6 +1,6 @@
 // The heart-shaped garden, its butterflies, the photos, and the portrait made of petals.
-import * as T from "./three.js";
-import { V, mix, clamp, ease, random, surface, geometry, instanced, mesh, additive, quad, rosePetal } from "./engine.js";
+import * as T from "../vendor/three.js";
+import { V, mix, clamp, ease, random, surface, geometry, instanced, mesh, additive, quad, rosePetal } from "../engine.js";
 
 const heart = (a, s = 1) => { const x = 16 * Math.sin(a) ** 3, y = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a); return [x * 0.78 * s, -(y + 1.5) * 0.78 * s]; };
 const edge = Array.from({ length: 160 }, (_, i) => heart(i / 160 * 6.2832));

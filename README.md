@@ -15,10 +15,14 @@ The page has to be served, not double-clicked: run `npx serve` in this folder.
 
 ## Files
 
+- `index.html` – the page
 - `config.js` – all the words and settings
-- `app.js` – the order of the story
-- `gift.js`, `cake.js`, `bouquet.js`, `garden.js` – the scenes
-- `languages.js`, `letters.png` – "I love you" in 100 languages
-- `petals.js` – her portrait as petals
-- `song.mp3`, `birthday.mp3` – the music, composed for this page (the birthday tune is the traditional melody)
-- `three.js` – the Three.js 3D library (MIT licence)
+- `css/` – `style.css` for the look, `fonts.css` for the fonts
+- `js/app.js` – the order of the story
+- `js/engine.js` – shared drawing helpers
+- `js/languages.js`, `assets/images/letters.png` – "I love you" in 100 languages
+- `js/petals.js` – her portrait as petals
+- `js/scenes/` – the scenes: `gift.js`, `cake.js`, `bouquet.js`, `garden.js`
+- `js/vendor/three.js` – the Three.js 3D library (MIT licence)
+- `assets/photos/` – the photos named in `config.js`
+- `assets/audio/` – `song.mp3` and `birthday.mp3`, composed for this page (the birthday tune is the traditional melody)

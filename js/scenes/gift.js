@@ -1,6 +1,6 @@
 // The present: foil-heart wrapping, satin ribbon, and light waiting inside.
-import * as T from "./three.js";
-import { V, mix, clamp, ease, random, surface, geometry, instanced, mesh, additive, quad } from "./engine.js";
+import * as T from "../vendor/three.js";
+import { V, mix, clamp, ease, random, surface, geometry, instanced, mesh, additive, quad } from "../engine.js";
 
 export function makeGift(time) {
   const scene = new T.Scene(), all = new T.Group(), lid = new T.Group(), glow = { value: 0 }; scene.add(all); all.add(lid); all.rotation.y = -0.5;

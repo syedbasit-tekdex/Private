@@ -1,5 +1,5 @@
 // Renderer, glow, and the geometry helpers shared by every scene.
-import * as T from "./three.js";
+import * as T from "./vendor/three.js";
 T.ColorManagement.enabled = false;
 
 export const V = (x, y, z) => new T.Vector3(x, y, z);
