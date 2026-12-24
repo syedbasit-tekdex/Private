@@ -5,7 +5,7 @@ export default {
 
   // true  = testing: the countdown is 10 seconds and a "Skip" button is shown.
   // false = the real thing: locked until `unlockAt`.
-  testMode: true,
+  testMode: false,
   unlockAt: "2027-01-01T00:00:00+05:00", // midnight, Pakistan time
 
   candles: 5,
